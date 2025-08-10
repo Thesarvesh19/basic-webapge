@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sarvesh Soumil — The Animated One‑Page Showcase</title>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------- BASE THEME -------------------- */
+    :root{
+      --bg:#071026;
+      --card:rgba(255,255,255,0.04);
+      --glass:rgba(255,255,255,0.03);
+      --accent1:#7C3AED; /* purple */
+      --accent2:#06B6D4; /* teal */
+      --muted:rgba(230,238,248,0.7);
+      --text:#E6EEF8;
+      --glass-2:rgba(255,255,255,0.02);
+      --accent-grad:linear-gradient(90deg,var(--accent1),var(--accent2));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+
+    /* container */
+    .wrap{min-height:100vh;padding:6rem 1.25rem 4rem;display:grid;place-items:start;gap:2.5rem;position:relative;overflow-x:hidden}
+
+    /* aurora background */
+    .aurora{position:fixed;right:-10vmax;top:-15vmax;width:80vmax;height:80vmax;background:radial-gradient(circle at 30% 25%, rgba(124,58,237,0.22), transparent 16%),radial-gradient(circle at 70% 70%, rgba(6,182,212,0.18), transparent 18%);filter:blur(90px);pointer-events:none;z-index:0;transform:translate3d(0,0,0)}
+
+    /* subtle grid */
+    .grid-lines{position:fixed;inset:0;background-image:linear-gradient(transparent 48%, rgba(255,255,255,0.02) 48%, rgba(255,255,255,0.02) 52%, transparent 52%),linear-gradient(90deg, transparent 48%, rgba(255,255,255,0.02) 48%, rgba(255,255,255,0.02) 52%, transparent 52%);background-size:16rem 16rem;opacity:0.03;pointer-events:none}
+
+    /* -------------------- NAVBAR -------------------- */
+    header.nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:min(1100px,96%);display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;border-radius:12px;z-index:20;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.04)}
+    .brand{display:flex;gap:.8rem;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:var(--accent-grad);display:grid;place-items:center;font-weight:800;color:white;font-family:'Playfair Display',serif}
+    nav.links{display:flex;gap:1rem;align-items:center}
+    nav.links a{color:var(--muted);text-decoration:none;font-weight:600;padding:.45rem .6rem;border-radius:9px}
+    nav.links a:hover{background:var(--glass);color:var(--text)}
+
+    .controls{display:flex;gap:.6rem;align-items:center}
+    .theme-btn{padding:.45rem .7rem;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+
+    /* -------------------- HERO -------------------- */
+    .hero{width:min(1100px,96%);margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:1.25rem;padding:2.25rem 2.5rem;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%);border:1px solid rgba(255,255,255,0.04);box-shadow:0 18px 46px rgba(2,6,23,0.6);position:relative;z-index:8}
+    .copy h1{font-size:clamp(1.8rem,4.6vw,3.2rem);margin:0 0.3rem 0.6rem 0;line-height:1.02;font-weight:800;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .copy p.lead{margin:0;color:var(--muted);font-size:1.05rem}
+    .cta-row{display:flex;gap:.9rem;margin-top:1.25rem;align-items:center}
+    .btn{padding:.9rem 1.25rem;border-radius:12px;font-weight:700;cursor:pointer;border:none;background:var(--accent-grad);color:white;display:inline-grid;place-items:center;box-shadow:0 10px 30px rgba(2,6,23,0.45);transform-origin:center}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+    .meta{display:flex;gap:1rem;align-items:center;color:var(--muted);font-size:.93rem;margin-top:.9rem}
+    .pill{padding:.35rem .6rem;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+
+    /* device visual */
+    .visual{display:flex;flex-direction:column;gap:.8rem;align-items:center;justify-content:center}
+    .device{width:100%;height:260px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), transparent);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:center}
+    .ring{position:absolute;border-radius:999px;filter:blur(8px);mix-blend-mode:screen;opacity:.9}
+    .ring.one{width:260px;height:260px;background:radial-gradient(circle at 30% 30%, rgba(124,58,237,0.45), transparent 25%);left:12%;top:-8%;animation:spin 12s linear infinite}
+    .ring.two{width:180px;height:180px;background:radial-gradient(circle at 70% 70%, rgba(6,182,212,0.45), transparent 25%);right:6%;bottom:6%;animation:spinRev 14s linear infinite}
+    @keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+    @keyframes spinRev{0%{transform:rotate(0)}100%{transform:rotate(-360deg)}}
+
+    /* -------------------- SECTIONS -------------------- */
+    .section{width:min(1100px,96%);margin:0 auto;padding:2.25rem;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(6px)}
+    .section h2{margin:0 0 1rem 0;font-size:1.3rem}
+
+    /* sticky notepad (To-Do) */
+    .notepad{display:flex;gap:1rem;align-items:flex-start}
+    .pad{width:100%;max-width:480px;background:linear-gradient(180deg,#fff, #fff);color:#111;padding:16px;border-radius:12px;box-shadow:0 8px 30px rgba(2,6,23,0.3);position:relative}
+    .pad h3{margin:0 0 .6rem 0;font-weight:800}
+    .pad .input-row{display:flex;gap:.6rem;margin-bottom:.6rem}
+    .pad input{flex:1;padding:.6rem;border-radius:8px;border:1px solid #e6e7ea}
+    .todo-list{list-style:none;padding:0;margin:0;max-height:220px;overflow:auto}
+    .todo-list li{display:flex;justify-content:space-between;align-items:center;padding:.5rem .4rem;border-bottom:1px dashed rgba(0,0,0,0.06)}
+    .todo-list li.done{opacity:.6;text-decoration:line-through}
+
+    /* envelope contact */
+    .envelope{position:relative;width:100%;max-width:480px;padding:1rem;border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.04)}
+    .envelope .stamp{position:absolute;right:12px;top:12px;background:var(--accent-grad);padding:.35rem .6rem;border-radius:8px;color:white;font-weight:700}
+    .letter{background:linear-gradient(180deg,#fff,#fafafa);padding:12px;border-radius:10px;color:#111}
+    .letter input,.letter textarea{width:100%;padding:.6rem;border-radius:8px;border:1px solid #e6e7ea;margin-bottom:.5rem}
+    .send-anim{display:inline-block;padding:.6rem 1rem;border-radius:8px;background:var(--accent-grad);color:white;font-weight:700;border:none;cursor:pointer}
+
+    /* blueprint grid */
+    .blueprint{background:#071232;padding:1rem;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .blueprint .grid{background-image:linear-gradient(#0a2b54 1px, transparent 1px), linear-gradient(90deg,#0a2b54 1px, transparent 1px);background-size:28px 28px;padding:12px;border-radius:8px}
+    .blueprint .tile{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:1rem;border-radius:8px;margin-bottom:.6rem}
+
+    /* promo poster */
+    .promo{display:grid;grid-template-columns:1fr 320px;gap:1rem;align-items:center}
+    .poster{position:relative;border-radius:12px;overflow:hidden;padding:1.25rem;background:linear-gradient(180deg, rgba(124,58,237,0.14), rgba(6,182,212,0.06));border:1px solid rgba(255,255,255,0.04)}
+    .poster .title{font-family:'Playfair Display',serif;font-size:1.6rem;color:white;margin:0}
+    .poster .subtitle{color:var(--muted);margin-top:.35rem}
+    .poster .shine{position:absolute;left:-40%;top:-30%;width:60%;height:200%;background:linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02), rgba(255,255,255,0.06));transform:rotate(25deg);opacity:.6}
+    .poster .cta{margin-top:1rem}
+
+    .bio{padding:1rem;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+
+    /* footer */
+    footer{width:min(1100px,96%);margin:0 auto;text-align:center;padding:1rem;border-radius:12px;color:var(--muted)}
+
+    /* -------------------- INTERACTIONS & RESPONSIVE -------------------- */
+    .btn:active{transform:scale(.99)}
+    .pulse{animation:pulse 2s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.promo{grid-template-columns:1fr}.poster{order:2}}
+    @media (max-width:560px){.wrap{padding:4rem 1rem}.logo{display:none}}
+  </style>
+</head>
+<body>
+
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">SS</div>
+      <div>
+        <div style="font-weight:700">Sarvesh Soumil</div>
+        <div style="font-size:.78rem;color:var(--muted);margin-top:3px">Creative Engineer</div>
+      </div>
+    </div>
+
+    <nav class="links">
+      <a href="#hero">Home</a>
+      <a href="#todo">To‑Do</a>
+      <a href="#contact">Contact</a>
+      <a href="#blueprint">Blueprint</a>
+      <a href="#promo">About</a>
+    </nav>
+
+    <div class="controls">
+      <button id="theme" class="theme-btn" title="Toggle theme">🌙</button>
+      <a class="theme-btn" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- HERO -->
+    <section class="hero section" id="hero">
+      <div class="copy">
+        <h1>Design that speaks — crafted by <span style="color:transparent;background:var(--accent-grad);-webkit-background-clip:text;">Sarvesh Soumil</span></h1>
+        <p class="lead">A single animated page combining practical UI elements — sticky notepad, letter-style contact form, blueprint layout and a cinematic promo — all created with HTML, CSS and GSAP.</p>
+
+        <div class="cta-row">
+          <button id="hireBtn" class="btn pulse">Work with Sarvesh</button>
+          <button id="portfolioBtn" class="btn secondary">View Portfolio</button>
+        </div>
+
+        <div class="meta">
+          <div class="pill">No frameworks • Pure HTML/CSS + GSAP</div>
+          <div class="pill">Responsive • Submission-ready</div>
+        </div>
+
+      </div>
+
+      <aside class="visual">
+        <div class="device" aria-hidden="true">
+          <div class="ring one"></div>
+          <div class="ring two"></div>
+
+          <div style="position:relative;z-index:2;text-align:center;color:var(--text)">
+            <h3 style="margin:0;font-size:1.05rem">Aurora Dashboard</h3>
+            <div style="color:var(--muted);font-size:.9rem">Interactive demos • Design samples</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:.6rem;width:100%;justify-content:space-between;margin-top:.6rem">
+          <div style="flex:1;background:var(--glass);padding:.6rem;border-radius:10px;text-align:center">
+            <div style="font-weight:700">1.2k</div>
+            <div style="font-size:.9rem;color:var(--muted)">Followers</div>
+          </div>
+          <div style="flex:1;background:var(--glass);padding:.6rem;border-radius:10px;text-align:center">
+            <div style="font-weight:700">98%</div>
+            <div style="font-size:.9rem;color:var(--muted)">Client Satisfaction</div>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+
+    <!-- TO-DO (Notepad) -->
+    <section class="section" id="todo">
+      <h2>To‑Do — Sticky Notepad</h2>
+      <div class="notepad">
+        <div class="pad" id="pad">
+          <h3>Daily Tasks</h3>
+          <div class="input-row">
+            <input id="todoInput" placeholder="Add a task..." />
+            <button id="addTodo" class="btn">Add</button>
+          </div>
+          <ul class="todo-list" id="todoList"></ul>
+        </div>
+
+        <div style="flex:1;padding-left:8px">
+          <p style="color:var(--muted)">This sheet is styled like a real notepad — add tasks, mark done, and remove. All interactions animate for tactile feedback.</p>
+          <div style="margin-top:12px">
+            <small style="color:var(--muted)">Tip: Use this list during your design & development sprints.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (Envelope + Letter) -->
+    <section class="section" id="contact">
+      <h2>Contact — Handwritten Letter</h2>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start">
+        <div class="envelope">
+          <div class="stamp">SS</div>
+          <div class="letter" id="letter">
+            <input id="name" placeholder="Your name" />
+            <input id="email" placeholder="Email" />
+            <textarea id="message" rows="4" placeholder="Write your message..."></textarea>
+            <div style="display:flex;gap:.6rem;justify-content:flex-end;align-items:center">
+              <button id="send" class="send-anim">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1;min-width:260px">
+          <p style="color:var(--muted)">Drop a message for Sarvesh — the form performs an animated "mail send" experience (no backend, demo only).</p>
+          <div style="margin-top:10px;color:var(--muted)">Prefer email? <strong>hello@sarveshsoumil.example</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLUEPRINT -->
+    <section class="section" id="blueprint">
+      <h2>Blueprint — Project Layout</h2>
+      <div class="blueprint">
+        <div class="grid">
+          <div class="tile">Header – Nav planning</div>
+          <div class="tile">Hero – Messaging & CTA</div>
+          <div class="tile">Components – Buttons, Forms</div>
+          <div class="tile">Deployment – GitHub Pages / Netlify</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO / ABOUT -->
+    <section class="section" id="promo">
+      <h2>About — Promoting Sarvesh Soumil</h2>
+      <div class="promo">
+        <div class="poster" id="poster">
+          <div class="shine" aria-hidden="true"></div>
+          <div style="position:relative;z-index:2">
+            <div class="title">Sarvesh Soumil</div>
+            <div class="subtitle">Creative Engineer • Visual Designer • Front‑end Artist</div>
+            <p style="color:var(--muted);margin-top:.8rem">Sarvesh blends design and engineering to craft memorable interfaces. Need a landing page, prototype, or polished UI — Sarvesh makes it shine.</p>
+            <div class="cta" style="margin-top:10px">
+              <button id="bookBtn" class="btn">Book a Consultation</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bio">
+          <h3 style="margin:0">Fast Facts</h3>
+          <ul style="color:var(--muted);margin-top:.6rem">
+            <li>Specializes in HTML/CSS, GSAP animations, and responsive design</li>
+            <li>Focus on lightweight, accessible interfaces</li>
+            <li>Open for freelance & collaboration</li>
+          </ul>
+          <div style="margin-top:10px">
+            <a class="btn" href="#contact">Hire Sarvesh</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small style="color:var(--muted)">© 2025 • Built & designed by <strong>Sarvesh Soumil</strong> — Submit this link for your assignment.</small>
+    </footer>
+
+  </main>
+
+  <script>
+    /******************** THEME TOGGLE ********************/
+    const themeBtn = document.getElementById('theme');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.style.getPropertyValue('--bg') === '';
+      // simple toggle by toggling a class on body
+      document.body.classList.toggle('light');
+      if(document.body.classList.contains('light')){
+        document.documentElement.style.setProperty('--bg','#fbfbff');
+        document.documentElement.style.setProperty('--text','#071124');
+        document.documentElement.style.setProperty('--muted','rgba(7,17,36,0.6)');
+        themeBtn.textContent = '☀️';
+      } else {
+        document.documentElement.style.setProperty('--bg','#071026');
+        document.documentElement.style.setProperty('--text','#E6EEF8');
+        document.documentElement.style.setProperty('--muted','rgba(230,238,248,0.7)');
+        themeBtn.textContent = '🌙';
+      }
+    });
+
+    /******************** GSAP INTRO ANIMATIONS ********************/
+    gsap.registerPlugin(ScrollTrigger);
+
+    // navbar slide in
+    gsap.from('header.nav', { y: -60, opacity: 0, duration: 0.9, ease: 'power3.out' });
+
+    // hero content entrance
+    gsap.from('.hero .copy h1', { opacity:0, y:20, duration:1, delay:0.25, ease:'power3.out' });
+    gsap.from('.hero .copy p.lead', { opacity:0, y:18, duration:1, delay:0.45, ease:'power3.out' });
+    gsap.from('.device', { scale:0.96, opacity:0, duration:1, delay:0.5, ease:'elastic.out(1,0.6)'});
+
+    // button micro interactions
+    const hireBtn = document.getElementById('hireBtn');
+    hireBtn.addEventListener('mouseenter', () => gsap.to(hireBtn,{scale:1.06,duration:0.18}));
+    hireBtn.addEventListener('mouseleave', () => gsap.to(hireBtn,{scale:1,duration:0.18}));
+
+    // scroll-triggered sections
+    gsap.utils.toArray('.section').forEach((sec, i) => {
+      gsap.from(sec, {
+        scrollTrigger: { trigger: sec, start: 'top 85%' },
+        opacity: 0, y: 30, duration: 0.9, delay: i * 0.08
+      });
+    });
+
+    // blueprint tiles stagger
+    gsap.from('.blueprint .tile', {
+      scrollTrigger: { trigger: '#blueprint', start: 'top 85%' },
+      y: 30, opacity: 0, stagger: 0.12, duration: 0.8
+    });
+
+    // poster shine loop
+    gsap.to('#poster .shine', { xPercent: 220, rotation: 8, duration: 2.6, repeat: -1, ease: 'power2.inOut' });
+
+    /******************** TODO LIST LOGIC ********************/
+    const todoInput = document.getElementById('todoInput');
+    const addTodoBtn = document.getElementById('addTodo');
+    const todoList = document.getElementById('todoList');
+
+    function createTodo(text){
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="text">${text}</span><div style=\"display:flex;gap:.5rem;\"> <button class='done'>✓</button> <button class='remove'>✕</button></div>`;
+      li.querySelector('.done').addEventListener('click', ()=>{ li.classList.toggle('done'); gsap.fromTo(li,{scale:1.02},{scale:1,duration:0.16}); });
+      li.querySelector('.remove').addEventListener('click', ()=>{ gsap.to(li,{opacity:0,y:-10,duration:.28,onComplete:()=>li.remove()}); });
+      gsap.from(li,{opacity:0,y:8,duration:.4});
+      todoList.prepend(li);
+    }
+
+    addTodoBtn.addEventListener('click', ()=>{
+      const v = todoInput.value.trim(); if(!v) return; createTodo(v); todoInput.value=''; todoInput.focus();
+    });
+    todoInput.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ addTodoBtn.click(); } });
+
+    // seed sample tasks
+    ['Plan Hero copy','Prototype contact flow','Deploy to GitHub Pages'].forEach(t=>createTodo(t));
+
+    /******************** CONTACT SEND ANIMATION ********************/
+    const sendBtn = document.getElementById('send');
+    const letter = document.getElementById('letter');
+    sendBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      // small validation
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){
+        gsap.fromTo(letter,{x:-4},{x:0,duration:.4,repeat:2,yoyo:true});
+        return;
+      }
+
+      // envelope send animation (fake)
+      gsap.to(letter,{y:-20,rotation:-6,duration:.35,ease:'power2.in',onComplete:()=>{
+        gsap.to(letter,{opacity:0,scale:0.92,rotation:-10,duration:.5,delay:.06});
+        // reveal a small toast
+        const toast = document.createElement('div');
+        toast.textContent = 'Message sent — Sarvesh will reply soon!';
+        Object.assign(toast.style,{position:'fixed',right:'18px',bottom:'18px',background:'linear-gradient(90deg,var(--accent1),var(--accent2))',color:'#fff',padding:'10px 14px',borderRadius:'10px',zIndex:40});
+        document.body.appendChild(toast);
+        gsap.fromTo(toast,{y:20,opacity:0},{y:0,opacity:1,duration:.45});
+        setTimeout(()=>gsap.to(toast,{opacity:0,y:20,duration:.5,onComplete:()=>toast.remove()}),2600);
+      }});
+    });
+
+    /******************** SMALL UI HOOKS ********************/
+    document.getElementById('portfolioBtn').addEventListener('click', ()=>{
+      gsap.to(window,{scrollTo:{y:'#blueprint',offsetY:80},duration:1});
+    });
+    document.getElementById('bookBtn').addEventListener('click', ()=>{
+      gsap.to(window,{scrollTo:{y:'#contact',offsetY:80},duration:1});
+      gsap.fromTo('#contact',{y:8},{y:0,duration:.6});
+    });
+
+    // small responsive nicety: reduce aurora on small screens
+    function applyResponsive(){ if(window.innerWidth<700) gsap.to('.aurora',{scale:0.65,duration:.4}); else gsap.to('.aurora',{scale:1,duration:.4}); }
+    applyResponsive(); window.addEventListener('resize', applyResponsive);
+
+    /******************** ACCESSIBILITY / KEYBOARD ********************/
+    // allow keyboard focus for buttons
+    Array.from(document.querySelectorAll('button,a')).forEach(el=>el.setAttribute('tabindex','0'));
+
+    /******************** HOSTING NOTES (console) ********************/
+    console.log('%cHosting tips: Upload this single HTML file to GitHub Pages or Netlify for an instant live link', 'color:#7C3AED;font-weight:700');
+
+  </script>
+
+</body>
+</html>
